@@ -1,17 +1,25 @@
 {
-  // Standalone typecheck/compile for the pure, RN-free Follow Backs logic and its
-  // unit tests. Kept separate from the app tsconfig so `npm run build` gates the
-  // new logic without dragging in the react-native/expo module graph.
+  // Standalone typecheck/compile for the pure, RN-free Follow Backs logic and the
+  // i18n locale trust tests, plus their unit tests. Kept separate from the app
+  // tsconfig so `npm run build` gates this logic without dragging in the
+  // react-native/expo module graph.
   "compilerOptions": {
     "strict": true,
     "target": "ES2020",
     "module": "CommonJS",
     "moduleResolution": "node",
     "esModuleInterop": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "types": ["node"],
     "outDir": "dist-test",
     "rootDir": "."
   },
-  "include": ["lib/followBacks.ts", "lib/followBacks.test.ts"]
+  "include": [
+    "lib/followBacks.ts",
+    "lib/followBacks.test.ts",
+    "lib/i18n/locales.test.ts",
+    "lib/i18n/locales/en.json",
+    "lib/i18n/locales/de.json"
+  ]
 }

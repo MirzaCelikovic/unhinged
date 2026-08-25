@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { View, Pressable } from 'react-native';
+import i18n from 'i18next';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -92,24 +93,24 @@ const STEPS: Step[] = [
   {
     id: 'source',
     type: 'choice',
-    question: 'How did you find us?',
+    question: i18n.t('onboarding.onboarding.sourceQuestion'),
     choices: [
-      { id: 'friends', label: 'Friends' },
-      { id: 'tiktok', label: 'TikTok' },
-      { id: 'instagram', label: 'Instagram' },
-      { id: 'facebook', label: 'Facebook' },
-      { id: 'google', label: 'Google' },
-      { id: 'other', label: 'Other' },
+      { id: 'friends', label: i18n.t('onboarding.onboarding.sourceChoiceFriends') },
+      { id: 'tiktok', label: i18n.t('onboarding.onboarding.sourceChoiceTiktok') },
+      { id: 'instagram', label: i18n.t('onboarding.onboarding.sourceChoiceInstagram') },
+      { id: 'facebook', label: i18n.t('onboarding.onboarding.sourceChoiceFacebook') },
+      { id: 'google', label: i18n.t('onboarding.onboarding.sourceChoiceGoogle') },
+      { id: 'other', label: i18n.t('onboarding.onboarding.sourceChoiceOther') },
     ],
   },
   {
     id: 'age',
     type: 'choice',
-    question: 'How old are you?',
+    question: i18n.t('onboarding.onboarding.ageQuestion'),
     choices: [
-      { id: '18_24', label: '18–24' },
-      { id: '25_34', label: '25–34' },
-      { id: '35_plus', label: '35+' },
+      { id: '18_24', label: i18n.t('onboarding.onboarding.ageChoice1824') },
+      { id: '25_34', label: i18n.t('onboarding.onboarding.ageChoice2534') },
+      { id: '35_plus', label: i18n.t('onboarding.onboarding.ageChoice35Plus') },
     ],
   },
   {
@@ -119,13 +120,13 @@ const STEPS: Step[] = [
   {
     id: 'help_with',
     type: 'choice',
-    question: 'What can Unhinged help you with?',
+    question: i18n.t('onboarding.onboarding.helpWithQuestion'),
     choices: [
-      { id: 'track', label: 'Track users privately' },
-      { id: 'not_following_back', label: "See who's not following you back" },
-      { id: 'stories', label: 'View stories anonymously' },
-      { id: 'red_flags', label: 'Generate red flag reports' },
-      { id: 'wrapped', label: 'See your IG wrapped' },
+      { id: 'track', label: i18n.t('onboarding.onboarding.helpWithChoiceTrack') },
+      { id: 'not_following_back', label: i18n.t('onboarding.onboarding.helpWithChoiceNotFollowingBack') },
+      { id: 'stories', label: i18n.t('onboarding.onboarding.helpWithChoiceStories') },
+      { id: 'red_flags', label: i18n.t('onboarding.onboarding.helpWithChoiceRedFlags') },
+      { id: 'wrapped', label: i18n.t('onboarding.onboarding.helpWithChoiceWrapped') },
     ],
   },
   {

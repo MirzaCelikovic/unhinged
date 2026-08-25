@@ -12,29 +12,33 @@ import * as Haptics from 'expo-haptics';
 import Button from '~/components/Button';
 import Spinner from '~/components/Spinner';
 import { useAnalytics, Events } from '~/contexts/AnalyticsContext';
+import { useTranslation } from 'react-i18next';
+import i18n from 'i18next';
 
-const CHECKLIST = [
-  'Pulling 90 days of public activity.',
-  'Mapping their follow / followed-by graph',
-  'Cross checking late-night behaviour',
-  'Matching against warning signs you picked up on',
-  'Validating patterns and gathering insights',
+const CHECKLIST_KEYS = [
+  'onboardingV2.analyzingScreen.checklistItemPulling',
+  'onboardingV2.analyzingScreen.checklistItemMapping',
+  'onboardingV2.analyzingScreen.checklistItemCrossChecking',
+  'onboardingV2.analyzingScreen.checklistItemMatching',
+  'onboardingV2.analyzingScreen.checklistItemValidating',
 ];
+
+const CHECKLIST = CHECKLIST_KEYS.map((key) => i18n.t(key));
 
 const REVIEWS = [
   {
     image: require('~/assets/profile_1.jpg'),
-    quote: "My GF said she wasn\u2019t on IG anymore. Unhinged showed me she followed 14 new guys in a week.",
+    quote: i18n.t('onboardingV2.analyzingScreen.reviewQuoteJakeM'),
     name: 'Jake M',
   },
   {
     image: require('~/assets/profile_2.jpg'),
-    quote: "I had a gut feeling and Unhinged confirmed everything I was scared of.",
+    quote: i18n.t('onboardingV2.analyzingScreen.reviewQuoteTaylorS'),
     name: 'Taylor S',
   },
   {
     image: require('~/assets/profile_0.jpg'),
-    quote: "Found out my bf was liking this fitness girl\u2019s stuff at 2am every night.",
+    quote: i18n.t('onboardingV2.analyzingScreen.reviewQuoteJessK'),
     name: 'Jess K',
   },
 ];
@@ -47,6 +51,7 @@ interface AnalyzingScreenProps {
 }
 
 export default function AnalyzingScreen({ username, onNext }: AnalyzingScreenProps) {
+  const { t } = useTranslation();
   const { track } = useAnalytics();
   const mountedRef = useRef(true);
   const [completedItems, setCompletedItems] = useState<number>(0);
@@ -133,9 +138,9 @@ export default function AnalyzingScreen({ username, onNext }: AnalyzingScreenPro
       <View className="flex-1 px-6 pt-2">
         {/* Headline */}
         <Text className="text-center font-roboto-extrablack text-3xl text-black">
-          Analyzing{' '}
+          {t('onboardingV2.analyzingScreen.headlinePrefix')}{' '}
           <Text className="font-roboto-extrablack">@{username}</Text>
-          {' ...'}
+          {t('onboardingV2.analyzingScreen.headlineSuffix')}
         </Text>
 
         {/* Progress bar */}
@@ -173,7 +178,7 @@ export default function AnalyzingScreen({ username, onNext }: AnalyzingScreenPro
                 <Spinner size={24} color="#000000" />
               ) : (
                 <Text className="font-roboto-extrablack text-lg tracking-wider" style={{ color: '#FF0000' }}>
-                  RED FLAGS FOUND
+                  {t('onboardingV2.analyzingScreen.redFlagsFound')}
                 </Text>
               )}
             </Animated.View>
@@ -185,7 +190,7 @@ export default function AnalyzingScreen({ username, onNext }: AnalyzingScreenPro
       <View className="px-4 pb-8">
         {analysisComplete && (
           <Animated.View entering={FadeIn.duration(500)}>
-            <Button label="Continue" onPress={onNext} />
+            <Button label={t('onboardingV2.analyzingScreen.continueButton')} onPress={onNext} />
           </Animated.View>
         )}
         {!analysisComplete && (
