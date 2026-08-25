@@ -2,12 +2,13 @@ import { Stack } from 'expo-router';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Logo from '~/assets/logo_black.svg';
+import i18n from 'i18next';
 
 const TITLES = {
-  notFollowingBack: 'Not Following You Back',
-  notFollowingYouBack: "You're Not Following Back",
-  recentlyUnfollowed: 'Recently Unfollowed You',
-  recentlyFollowed: 'Recently Followed You',
+  notFollowingBack: i18n.t('home.layout.notFollowingBackTitle'),
+  notFollowingYouBack: i18n.t('home.layout.notFollowingYouBackTitle'),
+  recentlyUnfollowed: i18n.t('home.layout.recentlyUnfollowedTitle'),
+  recentlyFollowed: i18n.t('home.layout.recentlyFollowedTitle'),
 };
 
 function LogoHeader() {
